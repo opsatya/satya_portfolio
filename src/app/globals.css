@@ -1,0 +1,289 @@
+@import "tailwindcss";
+@import "tw-animate-css";
+
+@custom-variant dark (&:is(.dark *));
+
+:root {
+  --background: #F7F6F3;
+  --foreground: #111111;
+  --muted: #6B6B6B;
+  --muted-foreground: #606060;
+  --border: #E4E2DD;
+  --border-strong: #C8C5BD;
+  --surface: #FFFFFF;
+  --surface-subtle: #EFECE6;
+  
+  --accent: #15803D;
+  --accent-hover: #166534;
+  --accent-subtle: #DCFCE7;
+  --accent-text: #166534;
+  
+  --card: #FFFFFF;
+  --card-foreground: #111111;
+  --popover: #FFFFFF;
+  --popover-foreground: #111111;
+  
+  --primary: #111111;
+  --primary-foreground: #F7F6F3;
+  --secondary: #EFECE6;
+  --secondary-foreground: #111111;
+  
+  --ring: #15803D;
+  --radius: 0.375rem;
+
+  --pass: #16A34A;
+  --warn: #EAB308;
+  --fail: #EF4444;
+}
+
+.dark {
+  --background: #0B0B0C;
+  --foreground: #EDEDEA;
+  --muted: #8A8A8F;
+  --muted-foreground: #9A9A9F;
+  --border: #232326;
+  --border-strong: #333338;
+  --surface: #141416;
+  --surface-subtle: #1C1C1F;
+  
+  --accent: #22C55E;
+  --accent-hover: #4ADE80;
+  --accent-subtle: #052E16;
+  --accent-text: #4ADE80;
+  
+  --card: #141416;
+  --card-foreground: #EDEDEA;
+  --popover: #141416;
+  --popover-foreground: #EDEDEA;
+  
+  --primary: #EDEDEA;
+  --primary-foreground: #0B0B0C;
+  --secondary: #1C1C1F;
+  --secondary-foreground: #EDEDEA;
+  
+  --ring: #22C55E;
+  --radius: 0.375rem;
+
+  --pass: #22C55E;
+  --warn: #FACC15;
+  --fail: #F87171;
+}
+
+@theme inline {
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-muted: var(--muted);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-border: var(--border);
+  --color-border-strong: var(--border-strong);
+  --color-surface: var(--surface);
+  --color-surface-subtle: var(--surface-subtle);
+  
+  --color-accent: var(--accent);
+  --color-accent-hover: var(--accent-hover);
+  --color-accent-subtle: var(--accent-subtle);
+  --color-accent-text: var(--accent-text);
+
+  --color-card: var(--card);
+  --color-card-foreground: var(--card-foreground);
+  --color-popover: var(--popover);
+  --color-popover-foreground: var(--popover-foreground);
+  
+  --color-primary: var(--primary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-secondary: var(--secondary);
+  --color-secondary-foreground: var(--secondary-foreground);
+  
+  --color-ring: var(--ring);
+  
+  --color-pass: var(--pass);
+  --color-warn: var(--warn);
+  --color-fail: var(--fail);
+
+  --font-sans: var(--font-geist-sans), -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+  --font-mono: var(--font-geist-mono), ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+}
+
+body {
+  background-color: var(--background);
+  color: var(--foreground);
+  font-family: var(--font-sans);
+  min-height: 100vh;
+  text-rendering: optimizeLegibility;
+  -webkit-font-smoothing: antialiased;
+}
+
+::selection {
+  background-color: var(--accent);
+  color: var(--background);
+}
+
+@keyframes marquee {
+  from { transform: translateX(0); }
+  to { transform: translateX(calc(-100% - var(--gap))); }
+}
+
+@keyframes pulse-subtle {
+  0%, 100% { opacity: 1; transform: scale(1); }
+  50% { opacity: 0.4; transform: scale(0.92); }
+}
+
+.animate-marquee {
+  animation: marquee var(--duration, 40s) linear infinite;
+}
+
+.animate-pulse-subtle {
+  animation: pulse-subtle 2.5s cubic-bezier(0.4, 0, 0.6, 1) infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .animate-marquee,
+  .animate-pulse-subtle {
+    animation: none !important;
+  }
+}
+
+/* ------------------------------------------------------------------ */
+/*  Type scale (Geist for reading, Geist Mono only for metadata)       */
+/* ------------------------------------------------------------------ */
+
+html {
+  scroll-behavior: smooth;
+  scroll-padding-top: 6rem;
+}
+
+h1,
+h2,
+h3 {
+  text-wrap: balance;
+}
+
+p {
+  text-wrap: pretty;
+}
+
+:focus-visible {
+  outline: 2px solid var(--ring);
+  outline-offset: 3px;
+}
+
+@utility text-display {
+  font-weight: 600;
+  font-size: clamp(2.75rem, 11vw, 4rem);
+  line-height: 0.98;
+  letter-spacing: -0.045em;
+  @media (width >= 48rem) {
+    font-size: clamp(4rem, 7vw, 6.75rem);
+  }
+}
+
+@utility text-section {
+  font-weight: 600;
+  font-size: clamp(2.125rem, 4.6vw, 4rem);
+  line-height: 1.02;
+  letter-spacing: -0.04em;
+}
+
+@utility text-title {
+  font-weight: 600;
+  font-size: clamp(1.5rem, 2.4vw, 2.25rem);
+  line-height: 1.08;
+  letter-spacing: -0.035em;
+}
+
+@utility text-lead {
+  font-size: clamp(1.0625rem, 1.3vw, 1.1875rem);
+  line-height: 1.6;
+}
+
+@utility text-eyebrow {
+  font-family: var(--font-mono);
+  font-size: 0.75rem;
+  font-weight: 500;
+  line-height: 1.3;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+}
+
+@utility section-y {
+  padding-block: clamp(5rem, 10vw, 9rem);
+}
+
+@utility bg-grid {
+  background-image:
+    linear-gradient(to right, color-mix(in oklab, var(--foreground) 6%, transparent) 1px, transparent 1px),
+    linear-gradient(to bottom, color-mix(in oklab, var(--foreground) 6%, transparent) 1px, transparent 1px);
+  background-size: 2.5rem 2.5rem;
+}
+
+/* Pixel-art avatar stays crisp at any size. */
+@utility pixelated {
+  image-rendering: pixelated;
+}
+
+/* ------------------------------------------------------------------ */
+/*  Motion                                                             */
+/* ------------------------------------------------------------------ */
+
+@keyframes rise-in {
+  from {
+    transform: translateY(105%);
+  }
+}
+
+@keyframes line-in {
+  from {
+    opacity: 0;
+    transform: translateY(4px);
+  }
+}
+
+@keyframes travel {
+  0% {
+    transform: translateY(0);
+    opacity: 0;
+  }
+  20%,
+  80% {
+    opacity: 1;
+  }
+  100% {
+    transform: translateY(1.75rem);
+    opacity: 0;
+  }
+}
+
+.animate-travel {
+  animation: travel 2.4s cubic-bezier(0.45, 0, 0.55, 1) infinite;
+}
+
+@keyframes caret {
+  50% {
+    opacity: 0;
+  }
+}
+
+/* Headline lines: transform only, so the LCP text is painted on first frame. */
+.animate-rise {
+  animation: rise-in 0.9s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+.animate-line {
+  animation: line-in 0.45s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+.animate-caret {
+  animation: caret 1.1s steps(1) infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  .animate-rise,
+  .animate-line,
+  .animate-travel,
+  .animate-caret {
+    animation: none !important;
+  }
+}
