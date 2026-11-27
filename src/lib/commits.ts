@@ -28,13 +28,19 @@ const NOISE = [
   /^merge\b/i,
   /^(init|initial commit|first commit|wip|update|updates|done|test|minor)\.?$/i,
   /\.gitignore|lock ?file|\.lock\b|package-lock|pnpm-lock/i,
+  /\breadme\b/i,
   /credential|secret|password|api[_ -]?key|token|\.env\b/i,
 ];
 
 export function isMeaningfulCommit(message: string): boolean {
   const firstLine = message.split("\n")[0].trim();
-  if (firstLine.length < 12) return false;
-  return !NOISE.some((re) => re.test(firstLine));
+  if (firstLine.length < 16) return false;
+  if (NOISE.some((re) => re.test(firstLine))) return false;
+  // "Update foo.py"-style messages say nothing about the change.
+  if (/^update\s+\S+\.\w+$/i.test(firstLine)) return false;
+  // Conventional commits always pass; free-form ones must read like a sentence.
+  if (CONVENTIONAL_REGEX.test(firstLine)) return true;
+  return /^[A-Z]/.test(firstLine) && firstLine.split(/\s+/).length >= 4;
 }
 
 export function formatRelativeTime(isoString: string): string {

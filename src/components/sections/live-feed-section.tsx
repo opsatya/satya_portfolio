@@ -15,7 +15,7 @@ export function LiveFeedSection({ commits }: { commits: CommitEntry[] }) {
             index="04"
             eyebrow="From the repos"
             title="Work in progress, in public."
-            description="Recent commits from my public GitHub repositories, refreshed every hour. Company repositories are never shown here."
+            description="Recent commits across my projects: public repositories refresh hourly from GitHub, and LocalKart (private) comes from a saved snapshot. Company code is never shown here."
           />
           <p className="mt-6 font-mono text-xs text-muted-foreground">
             {commits.length} recent commits across {projects} projects

@@ -25,7 +25,7 @@ export function ProjectVisual({
   const { media } = project;
 
   if (media.kind === "diagram") {
-    return <ModuleMap compact className={cn("aspect-[4/3] sm:aspect-[16/11]", className)} />;
+    return <ModuleMap compact className={cn("py-10 sm:aspect-[16/11] sm:py-8", className)} />;
   }
 
   if (media.kind === "fill") {

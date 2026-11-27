@@ -7,7 +7,7 @@ import { cn } from "@/lib/utils";
  */
 const LINES: { tool: string; text: string; done?: boolean }[] = [
   { tool: "zod", text: "request body validated", done: true },
-  { tool: "jwt", text: "token verified · role checked", done: true },
+  { tool: "jwt", text: "token and role checked", done: true },
   { tool: "redis", text: "policy read from cache", done: true },
   { tool: "prisma", text: "leaveRequest.create()", done: true },
   { tool: "s3", text: "attachment stored", done: true },
@@ -31,7 +31,7 @@ export function RequestTrace({ className }: { className?: string }) {
           <span aria-hidden className="w-10" />
         </div>
 
-        <div className="space-y-2.5 p-5 font-mono text-[0.8125rem] leading-relaxed sm:p-6 sm:text-sm">
+        <div className="space-y-2.5 p-4 font-mono text-xs leading-relaxed sm:p-6 sm:text-sm">
           <p className="animate-line text-foreground" style={{ animationDelay: `${START - 0.25}s` }}>
             <span className="text-accent-text">→</span> POST /v1/leave-requests
           </p>
@@ -40,7 +40,7 @@ export function RequestTrace({ className }: { className?: string }) {
             {LINES.map((l, i) => (
               <li
                 key={l.tool}
-                className="animate-line grid grid-cols-[4.25rem_1fr_auto] items-baseline gap-2"
+                className="animate-line grid grid-cols-[3.5rem_1fr_auto] items-baseline gap-2 sm:grid-cols-[4.25rem_1fr_auto]"
                 style={{ animationDelay: `${START + i * STEP}s` }}
               >
                 <span className="text-muted-foreground">{l.tool}</span>

@@ -1,5 +1,4 @@
 import type { Metadata } from "next";
-import Image from "next/image";
 
 import { Container, Section, SectionHeading } from "@/components/site/primitives";
 import { Reveal } from "@/components/site/reveal";
@@ -40,22 +39,21 @@ export default function AboutPage() {
             </div>
           </div>
 
-          <Reveal y={20} className="lg:col-span-4 lg:col-start-9">
-            <figure className="rounded-xl border border-border bg-surface p-3">
-              <Image
-                src="/images/satya.jpeg"
-                alt="Pixel-art portrait of Satyajeet Singh"
-                width={640}
-                height={640}
-                priority
-                sizes="(min-width: 1024px) 26rem, 100vw"
-                className="pixelated aspect-square w-full rounded-lg"
-              />
-              <figcaption className="flex items-center justify-between px-1 pt-3 font-mono text-xs text-muted-foreground">
-                <span>{siteConfig.name}</span>
-                <span>{siteConfig.location}</span>
-              </figcaption>
-            </figure>
+          <Reveal y={20} className="lg:col-span-4 lg:col-start-9 lg:pt-24">
+            <dl className="border-b border-border">
+              {[
+                ["Role", "Software Development Engineer 1"],
+                ["Company", "Techechelons Infosolutions"],
+                ["Based in", siteConfig.location],
+                ["Focus", "Backend APIs, data and reliability"],
+                ["Education", "MCA, SPPU · 2026"],
+              ].map(([k, v]) => (
+                <div key={k} className="grid grid-cols-[6.5rem_1fr] gap-4 border-t border-border py-4">
+                  <dt className="text-eyebrow pt-0.5 text-muted-foreground">{k}</dt>
+                  <dd>{v}</dd>
+                </div>
+              ))}
+            </dl>
           </Reveal>
         </Container>
       </Section>

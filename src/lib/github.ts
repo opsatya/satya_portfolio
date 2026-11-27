@@ -68,9 +68,11 @@ export async function getRecentCommits(limit = 10): Promise<CommitEntry[]> {
       .filter((r): r is CommitEntry[] => r !== null)
       .flat();
 
-    // Too few public commits to be worth showing: fall back to the curated snapshot.
-    if (validCommits.length < 4) {
-      return commitSnapshot.slice(0, limit);
+    // Private repos (LocalKart) don't appear in the API, so top up from the curated
+    // snapshot of real commit messages, skipping anything already fetched.
+    if (validCommits.length < limit) {
+      const seen = new Set(validCommits.map((c) => c.message));
+      validCommits.push(...commitSnapshot.filter((c) => !seen.has(c.message)));
     }
 
     // Sort descending by date

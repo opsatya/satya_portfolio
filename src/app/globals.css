@@ -162,9 +162,18 @@ p {
   text-wrap: pretty;
 }
 
-:focus-visible {
-  outline: 2px solid var(--ring);
-  outline-offset: 3px;
+/* In the base layer so `outline-none` on a component (e.g. the ⌘K input) can opt out. */
+@layer base {
+  :focus-visible {
+    outline: 2px solid var(--ring);
+    outline-offset: 3px;
+  }
+
+  /* Tailwind v4 dropped the pointer cursor on buttons; restore it for all of them. */
+  button:not(:disabled),
+  [role="button"]:not([aria-disabled="true"]) {
+    cursor: pointer;
+  }
 }
 
 @utility text-display {

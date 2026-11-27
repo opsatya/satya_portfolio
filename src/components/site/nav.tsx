@@ -54,13 +54,17 @@ export function Nav() {
             aria-label="Satyajeet Singh, home"
             className="group flex items-center gap-3 font-medium tracking-[-0.01em] text-foreground"
           >
-            <Image
-              src="/images/satya.jpeg"
-              alt=""
-              width={32}
-              height={32}
-              className="pixelated size-8 rounded-md border border-border"
-            />
+            {/* Picture scaled down inside the circle; fill matches the avatar's own background. */}
+            <span className="flex size-9 items-end justify-center overflow-hidden rounded-full border border-border bg-[#9e8a7f] transition-[box-shadow] group-hover:ring-2 group-hover:ring-accent/60">
+              <Image
+                src="/images/avatar.png"
+                alt=""
+                width={30}
+                height={30}
+                priority
+                className="size-[30px]"
+              />
+            </span>
             <span className="transition-colors group-hover:text-accent-text">Satyajeet Singh</span>
           </Link>
         </div>
