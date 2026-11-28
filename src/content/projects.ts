@@ -18,6 +18,8 @@ export type ProjectMedia =
   | { kind: "browser"; src: string; alt: string; backdrop: string; mobileSrc?: string; mobileAlt?: string }
   /** Artwork that fills its frame. */
   | { kind: "fill"; src: string; alt: string; position?: string }
+  /** A text-led work-in-progress preview. */
+  | { kind: "coming-soon"; title: string; label: string }
   /** No public screens: render a diagram instead. */
   | { kind: "diagram"; alt: string }
   | { kind: "none" };
@@ -39,6 +41,7 @@ export interface Project {
   links: {
     live?: string;
     github?: string;
+    research?: string;
     isPrivate?: boolean;
   };
   media: ProjectMedia;
@@ -81,10 +84,10 @@ export const projects: Project[] = [
   {
     slug: "xumo",
     title: "Xumo Fitness",
-    type: "Client website",
+    type: "Personal project · Fitness website",
     year: "2026",
     role: "Design and development",
-    team: "WebVitels",
+    team: "Personal project",
     status: "Live",
     stack: ["Next.js", "React", "TypeScript", "Tailwind CSS", "Motion"],
     summary:
@@ -112,7 +115,7 @@ export const projects: Project[] = [
       mobileSrc: "/work/xumo-mobile.png",
       mobileAlt: "Xumo Fitness homepage on a phone",
     },
-    featured: true,
+    featured: false,
     index: "02",
   },
   {
@@ -213,7 +216,7 @@ export const projects: Project[] = [
       alt: "CinemaSync home screen with a room code field and a Join room button",
       backdrop: "#E4E0EE",
     },
-    featured: false,
+    featured: true,
     index: "05",
   },
   {
@@ -254,26 +257,34 @@ export const projects: Project[] = [
   {
     slug: "legalbridge",
     title: "LegalBridge",
-    type: "Legal transparency API",
+    type: "AI · Legal technology research",
     year: "2026",
-    role: "Backend developer",
+    role: "Full-stack developer and researcher",
     team: "Personal project",
     status: "In build",
-    stack: ["Fastify", "TypeScript", "Prisma", "PostgreSQL", "Docker"],
+    stack: ["Fastify", "TypeScript", "Prisma", "PostgreSQL", "Docker", "NLP"],
     summary:
-      "Clients see their case status, hearings, documents and invoices without chasing their lawyer.",
-    problem: "Clients often have to chase their lawyer for basic updates on their own case.",
+      "An AI-powered legal transparency platform that gives clients real-time case visibility and helps lawyers manage repetitive legal work.",
+    problem:
+      "Clients have difficulty tracking hearings and case documents, while lawyers spend significant time on repetitive research, status updates and document management.",
     whatIBuilt: [
-      "One API for three roles: admin, lawyer and client.",
-      "A first phase focused on case status tracking.",
+      "A role-based API for administrators, lawyers and clients.",
+      "A case-status foundation for hearings, documents and client updates.",
+      "A feasibility and system-design research paper documenting the proposed platform, architecture and research direction.",
     ],
     engineeringNotes: [
       "Fastify and TypeScript with Prisma on PostgreSQL.",
       "Dockerised development environment.",
+      "The architecture and product feasibility are documented in an accompanying research paper.",
     ],
-    outcome: "In development. Later phases add document summaries, fee transparency and deadline alerts.",
-    links: {},
-    media: { kind: "none" },
+    outcome:
+      "In development. The research paper is currently in progress and is planned for academic submission.",
+    links: { research: "/work/legalbridge-research.pdf" },
+    media: {
+      kind: "coming-soon",
+      title: "LegalBridge",
+      label: "Research paper - coming soon",
+    },
     featured: false,
     index: "07",
   },

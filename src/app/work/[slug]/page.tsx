@@ -105,6 +105,11 @@ export default async function ProjectDetailPage({ params }: PageProps) {
             <div className="mt-8 flex flex-wrap gap-x-6 gap-y-3 border-t border-border pt-6">
               {project.links.live && <OutLink href={project.links.live}>Visit live site</OutLink>}
               {project.links.github && <OutLink href={project.links.github}>View on GitHub</OutLink>}
+              {project.links.research && (
+                <span className="rounded-full border border-border bg-surface-subtle px-3 py-1.5 text-sm text-muted-foreground">
+                  Research paper - coming soon
+                </span>
+              )}
               {project.links.isPrivate && (
                 <p className="flex items-start gap-2 text-sm text-muted-foreground">
                   <Lock className="mt-0.5 size-4 shrink-0" />

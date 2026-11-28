@@ -28,6 +28,23 @@ export function ProjectVisual({
     return <ModuleMap compact className={cn("py-10 sm:aspect-[16/11] sm:py-8", className)} />;
   }
 
+  if (media.kind === "coming-soon") {
+    return (
+      <div className={cn("relative grid aspect-[4/3] place-items-center overflow-hidden rounded-xl bg-[#EEEAF4] px-8 text-center sm:aspect-[16/11]", className)}>
+        <div aria-hidden className="absolute inset-0 opacity-40 [background-image:radial-gradient(circle_at_1px_1px,#8B7DA4_1px,transparent_0)] [background-size:24px_24px]" />
+        <div className="relative max-w-md">
+          <p className="text-eyebrow text-[#625775]">{media.label}</p>
+          <h3 className="mt-4 text-3xl font-semibold tracking-[-0.04em] text-[#17131D] sm:text-5xl">
+            {media.title}
+          </h3>
+          <p className="mt-4 text-sm leading-6 text-[#625775] sm:text-base">
+            AI-assisted legal transparency for clients and lawyers.
+          </p>
+        </div>
+      </div>
+    );
+  }
+
   if (media.kind === "fill") {
     return (
       <div className={cn("relative aspect-[4/3] overflow-hidden rounded-xl bg-surface-subtle sm:aspect-[16/11]", className)}>
@@ -63,7 +80,7 @@ export function ProjectVisual({
               fill
               sizes={sizes}
               priority={priority}
-              className="object-cover object-top"
+              className="object-contain object-top bg-[#101827]"
             />
           </div>
         </div>

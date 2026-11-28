@@ -31,6 +31,17 @@ export function AlsoBuiltSection() {
                           sizes="(min-width: 640px) 9rem, 14rem"
                           className="object-cover object-top transition-transform duration-500 group-hover:scale-105"
                         />
+                      ) : p.media.kind === "coming-soon" ? (
+                        <div className="absolute inset-0 grid place-items-center bg-[#EEEAF4] px-3 text-center">
+                          <div>
+                            <p className="font-mono text-[0.55rem] uppercase tracking-[0.12em] text-[#625775]">
+                              {p.media.label}
+                            </p>
+                            <p className="mt-1.5 text-sm font-semibold tracking-tight text-[#17131D]">
+                              {p.media.title}
+                            </p>
+                          </div>
+                        </div>
                       ) : (
                         <span className="absolute inset-0 grid place-items-center font-mono text-xs text-muted-foreground">
                           API only

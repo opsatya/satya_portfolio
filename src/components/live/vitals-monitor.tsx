@@ -86,7 +86,7 @@ export function VitalsMonitor({ className }: { className?: string }) {
               </abbr>
               <span className="min-w-0 flex-1 truncate text-muted-foreground max-sm:hidden">{m.what}</span>
               <span className="ml-auto font-mono text-[0.8125rem] tabular-nums">
-                {r ? (m.unit === "" ? r.value.toFixed(2) : `${Math.round(r.value)} ms`) : "—"}
+                {r ? (m.unit === "" ? r.value.toFixed(2) : `${Math.round(r.value)} ms`) : "-"}
               </span>
             </li>
           );

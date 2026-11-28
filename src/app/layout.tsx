@@ -19,8 +19,8 @@ const geistMono = Geist_Mono({
 export const metadata: Metadata = {
   metadataBase: new URL("https://satyajeet.dev"),
   title: {
-    default: "Satyajeet Singh — Software Development Engineer",
-    template: "%s — Satyajeet Singh",
+    default: "Satyajeet Singh - Software Development Engineer",
+    template: "%s - Satyajeet Singh",
   },
   description:
     "Backend-focused software engineer building production SaaS with TypeScript, Node.js, Fastify and PostgreSQL.",
@@ -42,14 +42,14 @@ export const metadata: Metadata = {
     type: "website",
     locale: "en_IE",
     url: "https://satyajeet.dev",
-    title: "Satyajeet Singh — Software Development Engineer",
+    title: "Satyajeet Singh - Software Development Engineer",
     description:
       "Backend-focused software engineer building production SaaS with TypeScript, Node.js, Fastify and PostgreSQL.",
     siteName: "Satyajeet Singh Portfolio",
   },
   twitter: {
     card: "summary_large_image",
-    title: "Satyajeet Singh — Software Development Engineer",
+    title: "Satyajeet Singh - Software Development Engineer",
     description:
       "Backend-focused software engineer building production SaaS with TypeScript, Node.js, Fastify and PostgreSQL.",
   },

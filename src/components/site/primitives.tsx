@@ -35,7 +35,7 @@ export function Section({
   );
 }
 
-/** Mono label. With `index`, renders "02 —— Selected work". */
+/** Mono label. With `index`, renders "02 - Selected work". */
 export function Eyebrow({
   children,
   index,
